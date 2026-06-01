@@ -1,0 +1,311 @@
+/* renewal-tool フロントのスタイル（素のCSS・ビルド工程なし） */
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --ink: #1b2430;
+  --muted: #6b7785;
+  --line: #e2e8f0;
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(20, 30, 50, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", Meiryo, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.site-header {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1rem;
+  text-align: center;
+}
+
+.site-header h1 {
+  font-size: 1.6rem;
+  margin: 0 0 0.5rem;
+}
+
+.site-header .lead {
+  color: var(--muted);
+  margin: 0 auto;
+  max-width: 640px;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+/* URL フォーム */
+.url-form label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.input-row input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+button {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button:hover {
+  background: var(--brand-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hint,
+.muted {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.hint {
+  margin: 0.6rem 0 0;
+}
+
+/* ステータス表示 */
+.status {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.status.loading {
+  background: #eff6ff;
+  color: var(--brand-dark);
+}
+
+.status.error {
+  background: #fef2f2;
+  color: var(--danger);
+}
+
+.status.success {
+  background: #f0fdf4;
+  color: var(--ok);
+}
+
+/* スコア表示 */
+.score-block {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.score-gauge {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand);
+}
+
+.score-gauge .score-max {
+  font-size: 1.25rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #eef2ff;
+  color: var(--brand-dark);
+}
+
+.badge-ai {
+  background: #ecfeff;
+  color: #0e7490;
+}
+
+.reasons {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+}
+
+.reasons li {
+  border-top: 1px solid var(--line);
+  padding: 0.85rem 0;
+}
+
+.reasons .r-label {
+  font-weight: 700;
+}
+
+.reasons .r-points {
+  float: right;
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.reasons .r-detail {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+}
+
+/* 比較表示 */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.compare-col h3 {
+  margin: 0 0 0.5rem;
+}
+
+.original-summary {
+  font-size: 0.9rem;
+}
+
+.original-summary .kv {
+  margin: 0.4rem 0;
+}
+
+.original-summary .kv .k {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.original-summary .ph {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.original-summary img.thumb {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  margin-top: 0.5rem;
+}
+
+.preview-wrap {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: 420px;
+  position: relative;
+  background: #fafbfc;
+}
+
+#preview-status {
+  padding: 1rem;
+}
+
+#preview-frame {
+  width: 100%;
+  height: 560px;
+  border: 0;
+  display: block;
+  background: #fff;
+}
+
+/* CTA フォーム */
+.cta-card {
+  border-color: var(--brand);
+  border-width: 2px;
+}
+
+.lead-form .field {
+  margin-bottom: 1rem;
+}
+
+.lead-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.lead-form input,
+.lead-form select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.req {
+  color: var(--danger);
+}
+
+.site-footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+  .input-row {
+    flex-direction: column;
+  }
+}
