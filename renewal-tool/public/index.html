@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>サイト老朽度診断＆リニューアルプレビュー</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>サイト老朽度診断＆リニューアルプレビュー</h1>
+      <p class="lead">
+        今のサイトのURLを入力すると、老朽度を診断し、<strong>中身はそのまま</strong>に現代的なデザインへ再構築したプレビューを並べて表示します。
+      </p>
+    </header>
+
+    <main>
+      <!-- URL入力フォーム -->
+      <section class="card" id="input-section">
+        <form id="url-form" class="url-form" autocomplete="off">
+          <label for="url-input">サイトのURL</label>
+          <div class="input-row">
+            <input
+              type="text"
+              id="url-input"
+              name="url"
+              placeholder="example.com または https://example.com"
+              required
+            />
+            <button type="submit" id="analyze-btn">診断する</button>
+          </div>
+          <p class="hint">
+            ※ 静的な公開ページのみ対応。robots.txt でブロックされたサイトは取得しません。
+          </p>
+        </form>
+        <div id="status" class="status" hidden></div>
+      </section>
+
+      <!-- 老朽度スコア -->
+      <section class="card" id="score-section" hidden>
+        <h2>老朽度スコア</h2>
+        <div class="score-block">
+          <div class="score-gauge">
+            <span id="score-value">–</span>
+            <span class="score-max">/100</span>
+          </div>
+          <div class="score-meta">
+            <span id="score-level" class="badge">–</span>
+            <p class="muted">スコアが高いほど刷新の余地が大きいことを示します。</p>
+          </div>
+        </div>
+        <ul id="reasons" class="reasons"></ul>
+      </section>
+
+      <!-- 比較表示 -->
+      <section class="card" id="compare-section" hidden>
+        <h2>今のサイト / 再構築プレビュー</h2>
+        <div class="compare-grid">
+          <div class="compare-col">
+            <h3>今のサイト</h3>
+            <p class="muted">
+              元ページ：<a id="original-link" href="#" target="_blank" rel="noopener noreferrer">開く ↗</a>
+            </p>
+            <div id="original-summary" class="original-summary"></div>
+          </div>
+          <div class="compare-col">
+            <h3>再構築プレビュー <span class="badge badge-ai">AI生成</span></h3>
+            <div id="preview-wrap" class="preview-wrap">
+              <div id="preview-status" class="muted">生成待ち…</div>
+              <iframe
+                id="preview-frame"
+                title="再構築プレビュー"
+                sandbox="allow-same-origin"
+                hidden
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA / リードフォーム -->
+      <section class="card cta-card" id="cta-section" hidden>
+        <h2>このサイトが欲しいですか？</h2>
+        <p class="muted">
+          再構築版の制作についてご案内します。下記をご記入ください。
+        </p>
+        <form id="lead-form" class="lead-form">
+          <div class="field">
+            <label for="lead-name">お名前 <span class="req">*</span></label>
+            <input type="text" id="lead-name" name="name" required />
+          </div>
+          <div class="field">
+            <label for="lead-contact">連絡先（メール／電話） <span class="req">*</span></label>
+            <input type="text" id="lead-contact" name="contact" required />
+          </div>
+          <div class="field">
+            <label for="lead-budget">ご予算感</label>
+            <select id="lead-budget" name="budget">
+              <option value="">選択してください（任意）</option>
+              <option value="〜10万円">〜10万円</option>
+              <option value="10〜30万円">10〜30万円</option>
+              <option value="30〜50万円">30〜50万円</option>
+              <option value="50〜100万円">50〜100万円</option>
+              <option value="100万円〜">100万円〜</option>
+              <option value="未定">未定・相談したい</option>
+            </select>
+          </div>
+          <button type="submit" id="lead-btn">送信する</button>
+          <p id="lead-status" class="status" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="muted">
+        ※ 本プレビューはMVPデモです。取得した内容のみを使用し、実在しない実績・価格等は生成しません。
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

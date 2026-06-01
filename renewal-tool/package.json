@@ -1,0 +1,20 @@
+{
+  "name": "renewal-tool",
+  "version": "0.1.0",
+  "description": "サイトリニューアル自動プレビューツール（MVP）— 現サイトを取得し老朽度を診断、現代的に再構築したプレビューを並べて見せ、リードを獲得する",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "robots-parser": "^3.0.1"
+  }
+}
